@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雷神自动暂停 · 使用说明</title>
+<style>
+  :root { color-scheme: light; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --brand:#1f6feb; --brand-dark:#164a9e; --soft:#f4f7fb; --warn-bg:#fff7e6; --warn-line:#f2c36b; --ok:#15803d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#eef2f7; color:var(--ink); font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; font-size:15px; line-height:1.8; }
+  main { max-width: 880px; margin: 28px auto 48px; background:#fff; border:1px solid #e3e8ef; border-radius:14px; box-shadow:0 10px 30px rgba(15,23,42,.08); overflow:hidden; }
+  .hero { padding: 30px 40px 24px; background:linear-gradient(135deg,#163b72 0%,#1f6feb 70%,#3b8ef3 100%); color:#fff; }
+  .hero .brand { font-size:14px; letter-spacing:2px; opacity:.85; }
+  .hero h1 { margin: 4px 0 2px; font-size:30px; font-weight:700; letter-spacing:1px; }
+  .hero p { margin:0; opacity:.9; font-size:14px; }
+  .content { padding: 24px 40px 34px; }
+  h2 { margin: 30px 0 10px; padding-bottom: 6px; font-size:20px; border-bottom:2px solid var(--soft); color:#102a43; }
+  h2:first-child { margin-top: 4px; }
+  p { margin: 9px 0; }
+  ul, ol { margin: 8px 0 10px; padding-left: 26px; }
+  li { margin: 6px 0; }
+  code { font-family:Consolas,"Cascadia Mono","Courier New",monospace; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:5px; padding:1px 5px; font-size:.92em; color:#0f3d6e; }
+  pre { margin: 10px 0; padding: 12px 14px; background:#0f172a; color:#e2e8f0; border-radius:8px; overflow-x:auto; font-size:13px; line-height:1.6; }
+  pre code { background:transparent; border:0; padding:0; color:inherit; }
+  kbd { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px solid #cbd5e1; border-bottom-width:2px; border-radius:4px; padding:1px 6px; color:#334155; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .callout { margin: 18px 0; padding: 13px 16px; background: var(--soft); border-left: 4px solid var(--brand); border-radius: 8px; }
+  .warn { margin: 14px 0; padding: 13px 16px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; }
+  .hint { font-size: 13.5px; color: var(--muted); background:#fafafa; border:1px dashed #d7dce3; border-radius:8px; padding:10px 13px; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .steps > li { margin: 10px 0; }
+  figure { margin: 16px 0 8px; text-align:center; }
+  figure img { max-width: 330px; width: 100%; height: auto; border: 1px solid #d9e0e8; border-radius: 10px; box-shadow: 0 4px 14px rgba(15,23,42,.08); background:#fff; }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .grid { display:grid; grid-template-columns: 1fr; gap: 4px; }
+  footer { padding: 18px 40px 26px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; background:#fbfcfe; }
+  footer p { margin: 5px 0; }
+  @media (max-width: 640px) {
+    main { margin: 0; border-radius:0; border-left:0; border-right:0; }
+    .hero, .content, footer { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="brand">雷神自动暂停 · 使用说明</div>
+    <h1>退出游戏，自动停止计时</h1>
+    <p>leigod-pause-plus v3.6.0 · 个人修改版</p>
+  </header>
+  <div class="content">
+    <div class="callout">
+      <strong>它能做什么：</strong>检测你正在运行的游戏。所有游戏退出后等待宽限期（默认 180 秒），自动暂停雷神加速器的计时。宽限期内重新打开同一款游戏，会取消本次暂停；如果换成了另一款游戏，则立即暂停计时，不会继续扣时长。游戏启动时是否自动恢复加速由「设置」决定（默认不自动恢复）。雷神加速器彻底退出约 5 秒后，它会补做一次暂停并自动退出主程序；后台监听器仍然保留，下次启动雷神时自动再拉起。
+    </div>
+    <div class="warn">
+      <strong>开始前须知：</strong>需要自备可用的雷神加速器账号，安装包里不包含任何账号或 token。登录 token 只保存在本机安装目录的 <code>config.ini</code> 里（明文），请不要把这个文件发给别人。
+    </div>
+
+    <h2>1. 第一次使用：三步</h2>
+    <ol class="steps">
+      <li><strong>打开软件。</strong>双击桌面上的「雷神自动暂停」，或打开「开始菜单 → 雷神自动暂停工具 → 打开雷神自动暂停」。第一次启动会显示简短引导。</li>
+      <li><strong>填入登录 token。</strong>软件不自带账号，也不能代替你登录。按下面「获取 token」的步骤，把浏览器里的登录态交给自己电脑上的软件。</li>
+      <li><strong>开始使用。</strong>如果安装时保留了「开机后台监听雷神启动」，以后正常启动雷神加速器就会自动带上这个工具；也可以随时从桌面或开始菜单手动打开。详细用法见下文。</li>
+    </ol>
+
+    <h2>获取 token（登录）</h2>
+    <ol>
+      <li>打开软件，切到「登录」页。</li>
+      <li>点「打开雷神官网」，在浏览器里用你自己的雷神账号登录。登录成功后保持这个页面打开。</li>
+      <li>回到软件，点击「复制命令」。软件会把下面这条命令放进剪贴板（控制台专用）：</li>
+    </ol>
+    <pre><code>copy(JSON.parse(localStorage.getItem("account_token")).account_token)</code></pre>
+    <ol start="4">
+      <li>在已登录的雷神官网页面按 <kbd>F12</kbd>，切换到「Console / 控制台」，粘贴（<kbd>Ctrl</kbd>+<kbd>V</kbd>）后按回车。<br>看到 <code>undefined</code> 是正常的：命令已经把 token 复制进你的剪贴板，不需要再去手动选中控制台的输出。</li>
+      <li>回到软件，在「粘贴 account_token」输入框按 <kbd>Ctrl</kbd>+<kbd>V</kbd>，再点「保存token」。状态页显示 <span class="ok">token 有效</span> 就成功了。</li>
+    </ol>
+    <p class="hint">如果 Chrome/Edge 控制台提示禁止粘贴（中文界面可能要求输入「允许粘贴」），先按提示在控制台输入 <code>allow pasting</code>（中文版输入 <code>允许粘贴</code>）后回车，再粘贴上面的命令。登录页的「短信验证码登录」也可以尝试；如果提示「验证码不能为空」之类的错误，请改用上面的 token 方法。token 过期后重复这几步即可更新。</p>
+    <p>你也可以在「设置」里开启「剪贴板自动识别 token」：开启后，点「复制命令」会在 60 秒内监听剪贴板，控制台执行命令后自动验证并保存。默认是关闭的，按上面的方法手动粘贴即可。</p>
+    <figure>
+      <img alt="登录页：复制命令、打开雷神官网、粘贴 account_token" src="{{IMG_LOGIN}}">
+      <figcaption>界面示意（上游 v3.0.0 文档截图，实际以当前 v3.6.0 为准；找到「复制命令」和「保存token」即可）。</figcaption>
+    </figure>
+
+    <h2>2. 日常使用</h2>
+    <ul>
+      <li><strong>启动。</strong>打开雷神加速器。安装时勾选了「开机后台监听雷神启动」的话，后台监听器会检测到雷神启动并自动拉起本工具（隐藏在托盘）；也可以手动打开。</li>
+      <li><strong>开始游戏。</strong>工具启动时如果没有检测到游戏，会先让雷神处于暂停计时状态。开始游戏后，在软件「状态」页点「恢复加速」；如果希望全自动，到「设置」勾选「游戏启动时自动恢复加速」并点「保存并应用」。</li>
+      <li><strong>退出游戏。</strong>工具会等宽限期（默认 180 秒）结束再暂停计时。宽限期内重新打开<strong>同一款游戏</strong>，本次暂停会取消；如果打开的是<strong>另一款游戏</strong>，工具会立即暂停计时，即使开了「游戏启动时自动恢复加速」也不会自动恢复。此时状态页会显示「换游戏已暂停：游戏名」，想加速就手动点「恢复加速」。多个游戏同时玩时，等所有游戏都退出才开始倒数。</li>
+      <li><strong>关闭雷神。</strong>当雷神客户端的主程序 <code>leigod.exe</code> 和启动器 <code>leigod_launcher.exe</code> 都已退出，并连续 5 秒没有重新出现时，本工具会最后补一次暂停，然后自动退出主程序。后台监听脚本仍会保留——它不是主程序没关干净，而是负责下次启动雷神时把工具再拉起来。</li>
+      <li><strong>一直有效的前提。</strong>本工具在运行、雷神客户端已安装、token 有效、雷神账号的加速时长可用。</li>
+    </ul>
+    <figure>
+      <img alt="状态页：token 有效、账号已暂停、恢复加速按钮" src="{{IMG_STATUS}}">
+      <figcaption>状态页示意（v3.0.0）。在这里可以看到 token 是否有效，也可以手动「立即暂停」「恢复加速」。</figcaption>
+    </figure>
+
+    <h2>3. 游戏识别：Steam 自动，其余手动添加</h2>
+    <p>Steam 库里的游戏默认自动识别，无需添加。非 Steam 游戏按<strong>进程名</strong>添加：</p>
+    <ol>
+      <li>打开「设置 → 游戏规则」。</li>
+      <li>在「进程名，如 GTA5」输入框里填写游戏进程名（例如 <code>GTA5</code>，不需要写 <code>.exe</code>）。</li>
+      <li>点「添加进程名」，确认它出现在列表里。</li>
+      <li>页面下方点「保存并应用」，设置才会生效。</li>
+    </ol>
+    <p>规则是「进程名包含该名称即触发」，不区分大小写，例如填 <code>GTA5</code> 会匹配 <code>GTA5.exe</code>。也可以点「快速添加（运行中的游戏/程序）」从当前运行的进程里选。不要把启动器、聊天软件等非游戏进程加进去，否则工具会以为你在玩游戏而不暂停。</p>
+    <figure>
+      <img alt="设置页的游戏规则和 Steam 自动识别" src="{{IMG_SETTINGS}}">
+      <figcaption>设置页示意（v3.0.0）：游戏规则、Steam 自动识别和快速添加。</figcaption>
+    </figure>
+
+    <h2>4. 关键设置</h2>
+    <ul>
+      <li><strong>宽限时长（秒）：</strong>默认 180。检测不到游戏后等满这段时间再暂停计时，可调范围 10–600 秒。宽限期内重新打开同一款游戏会取消本次暂停；换到另一款游戏会直接暂停，不再等完剩余时间。</li>
+      <li><strong>游戏启动时自动恢复加速：</strong>默认关闭。勾选后，检测到游戏启动会自动恢复加速，实现全程自动；只想要「退出自动暂停」的话保持关闭，开始游戏时手动点「恢复加速」。宽限期内换到另一款游戏时会直接暂停，不触发自动恢复。</li>
+      <li><strong>开机自启：</strong>本安装包已经用单独的「后台监听器」随 Windows 启动，软件设置里的这个选项不用再勾。是否监听由安装时的「开机后台监听雷神启动」选项决定。</li>
+      <li><strong>雷神彻底退出后自动关闭：</strong>雷神客户端的主程序和启动器均已退出并连续 5 秒未重新出现时，本工具会补一次暂停，再自动退出主程序。不显示界面的轻量后台监听脚本会继续常驻，用于下次随雷神启动自动拉起本工具；不需要它时可在 Windows 的「设置 → 应用 → 启动应用」里禁用，或卸载本工具。</li>
+      <li><strong>剪贴板自动识别 token：</strong>可选的省事功能，默认关闭。开启后，点「复制命令」的 60 秒内执行控制台命令，会自动验证并保存 token。</li>
+      <li><strong>更新提醒（只检查，不自动下载）：</strong>安装后「更新仓库」留空，不会联网检查。填入 <code>你的GitHub用户名/leigod-pause-plus</code>（或公开仓库链接），点「保存并应用」立即检查；以后在启动时及每 24 小时检查 GitHub Releases。发现新版只弹通知、记录日志、显示「打开发布页」按钮，不会自动下载、替换或安装。也可随时点「立即检查更新」。</li>
+    </ul>
+    <p class="hint">修改任何设置后，记得点页面下方的「保存并应用」。如果雷神客户端装在非默认目录且无法检测，请检查「设置」里的「雷神客户端路径」。</p>
+
+    <h2>5. 卸载</h2>
+    <ul>
+      <li>开始菜单 → 雷神自动暂停工具 → 卸载雷神自动暂停；或</li>
+      <li>Windows「设置 → 应用 → 已安装的应用」→ 雷神自动暂停 → 卸载。</li>
+    </ul>
+    <p>卸载会停止并删除本工具的程序文件、后台监听、开机启动项和快捷方式。卸载时可选择是否保留 <code>config.ini</code>（登录设置和 token）；为了安全，默认不保留。之后想再用，重新安装并重新填 token 即可。</p>
+
+    <h2>6. 常见问题</h2>
+    <ul>
+      <li><strong>Windows 提示「已保护你的电脑」/ 无法运行：</strong>安装程序没有数字签名，这是 SmartScreen 的常规提示。点「更多信息」→「仍要运行」即可。</li>
+      <li><strong>启动雷神后工具没有自动出现：</strong>先手动打开「雷神自动暂停」。确认安装时勾选了「开机后台监听雷神启动」，并且 Windows 的启动应用里没有禁用相关项目。安装目录下的 <code>watcher.log</code> 记录了监听器的启动情况。</li>
+      <li><strong>退出游戏后没有自动暂停：</strong>检查状态页 token 是否有效、工具是否在运行；非 Steam 游戏确认已加入「游戏规则」并点了「保存并应用」。游戏退出后需要等宽限期（默认 180 秒）才会暂停；如果宽限期内又打开了另一款受监控游戏，则会立即暂停。</li>
+      <li><strong>退出游戏后换了另一款游戏，为什么马上暂停了？</strong>这是 v3.6.0 的预期行为：宽限期内切换到另一款游戏会立即暂停计时，不触发自动恢复。想继续加速请手动点「恢复加速」。</li>
+      <li><strong>雷神退出后，为什么还能在任务管理器里看到 wscript.exe？</strong>主程序已经补做暂停并退出；留下的是不显示界面的后台监听脚本，用来在下次启动雷神时自动拉起主程序。若不需要随雷神启动，可禁用启动应用里的 <code>leigod-pause-watcher</code>，或卸载本工具。</li>
+      <li><strong>怎么知道有新版本？</strong>在「设置 → 更新提醒」填好更新仓库并保存。发现新版后每个主界面页签顶部会显示提示条；这里只提醒并提供发布页入口，下载与安装由你自己决定。未填仓库时不会检查。</li>
+      <li><strong>token 会过期吗？</strong>会。过期后状态页会提示查询失败，按「获取 token」的步骤重新获取并保存即可。本安装包默认不开启短信自动续期。</li>
+      <li><strong>安全与隐私：</strong>本安装包包含基于上游开源程序 <a href="https://github.com/FXSCZXCJ/leigod-pause" target="_blank" rel="noopener">leigod-pause</a> v3.5.0 修改的版本 v3.6.0（含宽限期内切换游戏立即暂停、雷神彻底退出后补暂停并关闭主程序、随雷神启动的后台监听与仅提醒的更新检查）、使用说明和包装脚本，没有加入额外服务。程序按上游逻辑访问雷神接口；token 存在本机明文 <code>config.ini</code> 中。不要把 <code>config.ini</code> 发给任何人。</li>
+    </ul>
+  </div>
+  <footer>
+    <p>leigod-pause-plus v3.6.0 · MIT License · 原创版权 © 2026 FXSCZXCJ（繁星似尘）</p>
+    <p>上游项目地址：<a href="https://github.com/FXSCZXCJ/leigod-pause" target="_blank" rel="noopener">https://github.com/FXSCZXCJ/leigod-pause</a></p>
+    <p>本安装包为个人打包：主程序基于上游 v3.5.0 源码修改为 v3.6.0（并非上游官方发布）；完整许可证见安装目录的 LICENSE.txt。界面截图为上游 v3.0.0 文档图片，仅作示意。</p>
+  </footer>
+</main>
+</body>
+</html>
