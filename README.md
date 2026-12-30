@@ -16,11 +16,11 @@
 | 安装程序 | 单文件安装包，首次启动有简短使用引导，附图文说明；开始菜单/桌面快捷方式、卸载入口、可选保留配置 |
 | 更新提醒（只检查） | 在「设置 → 更新提醒」填写仓库后，启动时及每 24 小时读取 GitHub Releases，发现正式新版时通知、写日志并显示「打开发布页」按钮。**不会自动下载、替换或安装** |
 
-当前版本：**v3.6.0**。
+当前版本：**v3.6.1**。
 
 ## 安装
 
-发布后，从本仓库的 **Releases** 下载 `雷神自动暂停安装程序_v3.6.0.exe`。安装默认装到 `%LOCALAPPDATA%\Programs\leigod-pause`，按当前用户安装，不需要管理员权限。
+发布后，从本仓库的 **Releases** 下载 `雷神自动暂停安装程序_v3.6.1.exe`。安装默认装到 `%LOCALAPPDATA%\Programs\leigod-pause`，按当前用户安装，不需要管理员权限。
 
 - 安装器目前**没有数字签名**。Windows SmartScreen 可能提示「已保护你的电脑」：先确认来源与 SHA256，再点「更多信息 → 仍要运行」。
 - 安装时可选择桌面快捷方式、随 Windows 启动的后台监听、安装后打开第一次引导。
@@ -45,13 +45,13 @@
 
 ```ini
 update_check=1
-update_repo=
+update_repo=huang-jiu520/leigod-pause-plus
 ```
 
-- `update_repo` 默认**为空**：不猜测 GitHub 用户名，也不会发起更新检查。把仓库放到 GitHub 后，在这里填 `你的用户名/leigod-pause-plus`，或粘贴 `https://github.com/你的用户名/leigod-pause-plus`，点「保存并应用」；工具马上检查一次，此后约每 24 小时一次。也可以随时点「立即检查更新」。
+- `update_repo` 默认是项目的公开发布仓库 `huang-jiu520/leigod-pause-plus`。安装后启动时检查一次，此后约每 24 小时检查 GitHub Releases；也可随时点「立即检查更新」。要检查其他仓库，可改成自己的 `owner/repo` 或粘贴 GitHub 仓库链接；把它**清空**并点「保存并应用」则停止联网检查。
 - 检查只向 `https://api.github.com/repos/<owner>/<repo>/releases/latest` 发 GET 请求，读取正式 Release 的版本号与发布页 HTML 链接；草稿和 Pre-release 会被忽略。请求不携带 token，不上传账号信息。
 - 发现版本号更高的正式版时：写日志、弹 Windows 通知、状态页和**所有页签顶部**显示「发现新版本 vX.Y.Z」及「打开发布页」按钮。新版本可下载后再由你自己运行安装器，**工具不会自动下载或自动安装任何文件**。
-- 未配置仓库、关闭「启动时及之后每 24 小时检查 GitHub Releases」或仓库不可访问时，不会下载任何内容；私有仓库无法匿名读取，应使用公开仓库。
+- 清空仓库或关闭「启动时及之后每 24 小时检查 GitHub Releases」后不会检查。仓库不可访问时只显示错误，不下载任何内容；私有仓库无法匿名读取，应使用公开仓库。
 - 界面的「轮询间隔」字段是 `update`（游戏进程扫描节拍），不是更新检查；更新检查用的是 `update_check` 与 `update_repo`。
 
 ## 功能概览
@@ -75,14 +75,14 @@ update_repo=
 
 ## 从源码构建
 
-需要 Windows 10/11、Rust stable（本项目在 `stable-x86_64-pc-windows-gnu` 下完成 v3.6.0 的 release 构建；一般 MSVC 工具链也可按上游说明构建）。
+需要 Windows 10/11、Rust stable（本项目在 `stable-x86_64-pc-windows-gnu` 下完成 v3.6.1 的 release 构建；一般 MSVC 工具链也可按上游说明构建）。
 
 ```powershell
 cargo test
 cargo build --release
 ```
 
-主程序在 `target\release\leigod-pause.exe`。测试覆盖换游戏/退出监视状态机、版本比较、Releases 解析、更新源归一化、配置往返和原有功能，v3.6.0 共 **34** 项。构建脚本用 `winresource` 嵌图标，需要系统资源编译器。
+主程序在 `target\release\leigod-pause.exe`。测试覆盖换游戏/退出监视状态机、版本比较、Releases 解析、更新源归一化、配置往返和原有功能，v3.6.1 共 **34** 项。构建脚本用 `winresource` 嵌图标，需要系统资源编译器。
 
 安装器构建在 `installer/`，需要 Windows 自带的 .NET Framework 4.x C# 编译器（`csc.exe`）与 Python 3 + Pillow：
 
@@ -101,7 +101,7 @@ python installer\build.py --app-size $size --app-sha256 $hash
 
 `.github/workflows/release.yml` 在 `main` 上 `Cargo.toml` 的版本变化时（或手动 `workflow_dispatch`）触发：
 
-1. 若 `v3.6.0` 这样的标签还不存在，运行 `cargo test --release`、`cargo build --release`。
+1. 若 `v3.6.1` 这样的标签还不存在，运行 `cargo test --release`、`cargo build --release`。
 2. 用刚构建的 exe 的 size/hash 调 `installer/build.py`，生成同版本安装包。
 3. 创建并推送标签，使用仓库自带的 `GITHUB_TOKEN` 创建 Release，附上主程序 exe 和安装包。无需另配 secret。
 
@@ -121,7 +121,7 @@ ARCHITECTURE.md         写给新手的线程模型、状态机与配置说明
 API_NOTES.md            雷神接口的观察与实测记录
 LICENSE                 MIT 许可证（保留上游版权声明）
 NOTICE.md               来源、修改与署名说明
-CHANGELOG.md            v3.5.1 起至 v3.6.0 的改动记录
+CHANGELOG.md            v3.5.1 起至 v3.6.1 的改动记录
 ```
 
 ## 安全、隐私与免责声明

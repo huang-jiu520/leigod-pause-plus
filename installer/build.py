@@ -20,8 +20,8 @@ BUILD = ROOT / "build"
 DIST = ROOT / "dist"
 
 EXPECTED_APP_SIZE = 8634368
-EXPECTED_APP_SHA256 = "8e02af694a192b6e7d9521eb4f2d1bf44cac81c63390c6ff914848f5d48b0367"
-SETUP_NAME = "雷神自动暂停安装程序_v3.6.0.exe"
+EXPECTED_APP_SHA256 = "d29fba5447e7f291a8a40b449bd2d10237e7842cfe046a5bc5bcbcf911f06b7f"
+SETUP_NAME = "雷神自动暂停安装程序_v3.6.1.exe"
 
 
 def log(message):
@@ -69,7 +69,7 @@ def prepare():
     size = app.stat().st_size
     digest = sha256_file(app)
     if size != EXPECTED_APP_SIZE or digest.lower() != EXPECTED_APP_SHA256:
-        raise SystemExit("build\\leigod-pause.exe 不是预期的 v3.6.0 主程序（size=%s sha256=%s）" % (size, digest))
+        raise SystemExit("build\\leigod-pause.exe 不是预期的 v3.6.1 主程序（size=%s sha256=%s）" % (size, digest))
     log("主程序校验通过: %s bytes, sha256 %s" % (size, digest))
 
     app_gz = BUILD / "app.gz"

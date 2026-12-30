@@ -23,7 +23,7 @@ pub struct Config {
     pub update: u64,
     /// 自动检查 GitHub Releases（只提醒，不自动下载）
     pub update_check: bool,
-    /// 更新仓库 owner/repo；留空则不联网检查
+    /// 更新仓库 owner/repo；默认项目发布仓库，留空则不联网检查
     pub update_repo: String,
     /// account_token
     pub account_token: String,
@@ -58,7 +58,7 @@ impl Default for Config {
             looptime: 30,
             update: 1,
             update_check: true,
-            update_repo: String::new(),
+            update_repo: "huang-jiu520/leigod-pause-plus".into(),
             account_token: String::new(),
             grace: 180,
             http_port: 18100,
@@ -477,7 +477,7 @@ mod tests {
     fn update_check_settings_round_trip_and_defaults_are_safe() {
         let cfg = Config::default();
         assert!(cfg.update_check);
-        assert!(cfg.update_repo.is_empty(), "no guessed GitHub owner in a fresh config");
+        assert_eq!(cfg.update_repo, "huang-jiu520/leigod-pause-plus");
 
         let mut cfg = Config::default();
         cfg.update_check = false;
@@ -501,6 +501,6 @@ mod tests {
         let _ = std::fs::remove_file(&path);
         assert_eq!(loaded.uname, "legacy-user");
         assert!(loaded.update_check);
-        assert!(loaded.update_repo.is_empty());
+        assert_eq!(loaded.update_repo, "huang-jiu520/leigod-pause-plus");
     }
 }

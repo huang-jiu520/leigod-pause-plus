@@ -2,6 +2,12 @@
 
 本项目以 [FXSCZXCJ/leigod-pause](https://github.com/FXSCZXCJ/leigod-pause) v3.5.0（2026-10-06）的发布源码为基线。以下只记录基线之后本修改版的显著变化。
 
+## v3.6.1 — 2026-12-30
+
+- 公开仓库确定为 [huang-jiu520/leigod-pause-plus](https://github.com/huang-jiu520/leigod-pause-plus)。更新提醒默认源由空改为 `huang-jiu520/leigod-pause-plus`，全新安装后默认在启动时及之后每 24 小时检查一次 GitHub Releases（只提醒，不自动下载或安装）；使用者也可以改成其他公开仓库，清空并保存可停止联网检查。
+- 新安装模板使用新默认；旧版没有写过 `update_repo` 的配置也读取新默认（原先明确保存为空值则保持为空，可在设置里填写）。
+- 安装器、引导、说明页、README 与构建版本号同步至 3.6.1。
+
 ## v3.6.0 — 2026-12-30
 
 ### 更新提醒（只检查，不自动下载）

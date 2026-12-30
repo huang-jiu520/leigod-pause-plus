@@ -1,6 +1,6 @@
 # 安装器（Windows · 免管理员）
 
-本目录是把 v3.6.0 的 `leigod-pause.exe` 包装成朋友可以直接双击安装的 Windows 程序。无需 Inno Setup / NSIS，只用 .NET Framework 自带的 C# 编译器与 Python。
+本目录是把 v3.6.1 的 `leigod-pause.exe` 包装成朋友可以直接双击安装的 Windows 程序。无需 Inno Setup / NSIS，只用 .NET Framework 自带的 C# 编译器与 Python。
 
 ## 目录
 
@@ -24,7 +24,7 @@
 python installer\build.py --app-size <exe字节数> --app-sha256 <exe的SHA256小写>
 ```
 
-不传参数时会校验 `build.py` 中固定的发布版字节数与 SHA256；源码自行编译的 exe 通常不具备相同哈希，所以本地构建和 CI 都要传入本次生成的数值。输出是 `installer/dist/雷神自动暂停安装程序_v3.6.0.exe`。
+不传参数时会校验 `build.py` 中固定的发布版字节数与 SHA256；源码自行编译的 exe 通常不具备相同哈希，所以本地构建和 CI 都要传入本次生成的数值。输出是 `installer/dist/雷神自动暂停安装程序_v3.6.1.exe`。
 
 ## 安装行为
 

@@ -47,7 +47,7 @@
   <header class="hero">
     <div class="brand">雷神自动暂停 · 使用说明</div>
     <h1>退出游戏，自动停止计时</h1>
-    <p>leigod-pause-plus v3.6.0 · 个人修改版</p>
+    <p>leigod-pause-plus v3.6.1 · 个人修改版</p>
   </header>
   <div class="content">
     <div class="callout">
@@ -79,7 +79,7 @@
     <p>你也可以在「设置」里开启「剪贴板自动识别 token」：开启后，点「复制命令」会在 60 秒内监听剪贴板，控制台执行命令后自动验证并保存。默认是关闭的，按上面的方法手动粘贴即可。</p>
     <figure>
       <img alt="登录页：复制命令、打开雷神官网、粘贴 account_token" src="{{IMG_LOGIN}}">
-      <figcaption>界面示意（上游 v3.0.0 文档截图，实际以当前 v3.6.0 为准；找到「复制命令」和「保存token」即可）。</figcaption>
+      <figcaption>界面示意（上游 v3.0.0 文档截图，实际以当前 v3.6.1 为准；找到「复制命令」和「保存token」即可）。</figcaption>
     </figure>
 
     <h2>2. 日常使用</h2>
@@ -116,7 +116,7 @@
       <li><strong>开机自启：</strong>本安装包已经用单独的「后台监听器」随 Windows 启动，软件设置里的这个选项不用再勾。是否监听由安装时的「开机后台监听雷神启动」选项决定。</li>
       <li><strong>雷神彻底退出后自动关闭：</strong>雷神客户端的主程序和启动器均已退出并连续 5 秒未重新出现时，本工具会补一次暂停，再自动退出主程序。不显示界面的轻量后台监听脚本会继续常驻，用于下次随雷神启动自动拉起本工具；不需要它时可在 Windows 的「设置 → 应用 → 启动应用」里禁用，或卸载本工具。</li>
       <li><strong>剪贴板自动识别 token：</strong>可选的省事功能，默认关闭。开启后，点「复制命令」的 60 秒内执行控制台命令，会自动验证并保存 token。</li>
-      <li><strong>更新提醒（只检查，不自动下载）：</strong>安装后「更新仓库」留空，不会联网检查。填入 <code>你的GitHub用户名/leigod-pause-plus</code>（或公开仓库链接），点「保存并应用」立即检查；以后在启动时及每 24 小时检查 GitHub Releases。发现新版只弹通知、记录日志、显示「打开发布页」按钮，不会自动下载、替换或安装。也可随时点「立即检查更新」。</li>
+      <li><strong>更新提醒（只检查，不自动下载）：</strong>「更新仓库」默认填好 <code>huang-jiu520/leigod-pause-plus</code>，启动时及之后每 24 小时检查 GitHub Releases。也可以在设置里改成其他公开仓库（<code>owner/repo</code> 或仓库链接）并点「保存并应用」；清空并保存则停止联网检查。发现新版只弹通知、记录日志、显示「打开发布页」按钮，不会自动下载、替换或安装。也可随时点「立即检查更新」。</li>
     </ul>
     <p class="hint">修改任何设置后，记得点页面下方的「保存并应用」。如果雷神客户端装在非默认目录且无法检测，请检查「设置」里的「雷神客户端路径」。</p>
 
@@ -132,17 +132,17 @@
       <li><strong>Windows 提示「已保护你的电脑」/ 无法运行：</strong>安装程序没有数字签名，这是 SmartScreen 的常规提示。点「更多信息」→「仍要运行」即可。</li>
       <li><strong>启动雷神后工具没有自动出现：</strong>先手动打开「雷神自动暂停」。确认安装时勾选了「开机后台监听雷神启动」，并且 Windows 的启动应用里没有禁用相关项目。安装目录下的 <code>watcher.log</code> 记录了监听器的启动情况。</li>
       <li><strong>退出游戏后没有自动暂停：</strong>检查状态页 token 是否有效、工具是否在运行；非 Steam 游戏确认已加入「游戏规则」并点了「保存并应用」。游戏退出后需要等宽限期（默认 180 秒）才会暂停；如果宽限期内又打开了另一款受监控游戏，则会立即暂停。</li>
-      <li><strong>退出游戏后换了另一款游戏，为什么马上暂停了？</strong>这是 v3.6.0 的预期行为：宽限期内切换到另一款游戏会立即暂停计时，不触发自动恢复。想继续加速请手动点「恢复加速」。</li>
+      <li><strong>退出游戏后换了另一款游戏，为什么马上暂停了？</strong>这是 v3.6.1 的预期行为：宽限期内切换到另一款游戏会立即暂停计时，不触发自动恢复。想继续加速请手动点「恢复加速」。</li>
       <li><strong>雷神退出后，为什么还能在任务管理器里看到 wscript.exe？</strong>主程序已经补做暂停并退出；留下的是不显示界面的后台监听脚本，用来在下次启动雷神时自动拉起主程序。若不需要随雷神启动，可禁用启动应用里的 <code>leigod-pause-watcher</code>，或卸载本工具。</li>
       <li><strong>怎么知道有新版本？</strong>在「设置 → 更新提醒」填好更新仓库并保存。发现新版后每个主界面页签顶部会显示提示条；这里只提醒并提供发布页入口，下载与安装由你自己决定。未填仓库时不会检查。</li>
       <li><strong>token 会过期吗？</strong>会。过期后状态页会提示查询失败，按「获取 token」的步骤重新获取并保存即可。本安装包默认不开启短信自动续期。</li>
-      <li><strong>安全与隐私：</strong>本安装包包含基于上游开源程序 <a href="https://github.com/FXSCZXCJ/leigod-pause" target="_blank" rel="noopener">leigod-pause</a> v3.5.0 修改的版本 v3.6.0（含宽限期内切换游戏立即暂停、雷神彻底退出后补暂停并关闭主程序、随雷神启动的后台监听与仅提醒的更新检查）、使用说明和包装脚本，没有加入额外服务。程序按上游逻辑访问雷神接口；token 存在本机明文 <code>config.ini</code> 中。不要把 <code>config.ini</code> 发给任何人。</li>
+      <li><strong>安全与隐私：</strong>本安装包包含基于上游开源程序 <a href="https://github.com/FXSCZXCJ/leigod-pause" target="_blank" rel="noopener">leigod-pause</a> v3.5.0 修改的版本 v3.6.1（含宽限期内切换游戏立即暂停、雷神彻底退出后补暂停并关闭主程序、随雷神启动的后台监听与仅提醒的更新检查）、使用说明和包装脚本，没有加入额外服务。程序按上游逻辑访问雷神接口；token 存在本机明文 <code>config.ini</code> 中。不要把 <code>config.ini</code> 发给任何人。</li>
     </ul>
   </div>
   <footer>
-    <p>leigod-pause-plus v3.6.0 · MIT License · 原创版权 © 2026 FXSCZXCJ（繁星似尘）</p>
+    <p>leigod-pause-plus v3.6.1 · MIT License · 原创版权 © 2026 FXSCZXCJ（繁星似尘）</p>
     <p>上游项目地址：<a href="https://github.com/FXSCZXCJ/leigod-pause" target="_blank" rel="noopener">https://github.com/FXSCZXCJ/leigod-pause</a></p>
-    <p>本安装包为个人打包：主程序基于上游 v3.5.0 源码修改为 v3.6.0（并非上游官方发布）；完整许可证见安装目录的 LICENSE.txt。界面截图为上游 v3.0.0 文档图片，仅作示意。</p>
+    <p>本安装包为个人打包：主程序基于上游 v3.5.0 源码修改为 v3.6.1（并非上游官方发布）；完整许可证见安装目录的 LICENSE.txt。界面截图为上游 v3.0.0 文档图片，仅作示意。</p>
   </footer>
 </main>
 </body>

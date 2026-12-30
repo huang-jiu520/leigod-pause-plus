@@ -1,44 +1,19 @@
-# 发布指南：首次推送到 GitHub
+# 发布与更新
 
-本地仓库的分支是 `main`，只有一个源码快照提交，**没有配置 remote，也没有推送或创建 GitHub Release**。仓库名建议用 `leigod-pause-plus`。
+公开仓库：<https://github.com/huang-jiu520/leigod-pause-plus>。
 
-## 发布前检查
+当前公开的 v3.6.1 Release 附有安装程序与独立主程序；SHA-256 在 Release 说明中。更新检查默认读取这个公开仓库的 Releases（仅提醒并给出发布页链接，不会自动下载或安装）。
 
-- 只把本仓库（源码、安装器源码、文档、截图）推送到 GitHub。**不要**把真实的 `config.ini`、`leigod_rs.log`、`watcher.log`、测试目录或任何 token 加进来；这些已经在 `.gitignore`。
-- 建议创建 **Public** 仓库：更新检查用匿名 GitHub API 读取 Releases，私有仓库读不到。
-- 仓库没有写死任何 GitHub 用户名。`update_repo` 默认留空，只有你填了以后才会联网检查更新。
+## 发布新版本
 
-## 第一次发布
+1. 同步修改版本号：`Cargo.toml` 的 `version`、`installer/src/Common.cs` 的 `PackageVersion`，以及 README、使用说明和 CHANGELOG。`installer/build.py` 里的 `EXPECTED_APP_SIZE` / `EXPECTED_APP_SHA256` / `SETUP_NAME` 在得到新 release 二进制后更新。
+2. 运行 `cargo test`、`cargo build --release`；把 `target/release/leigod-pause.exe` 放到 `installer/build/leigod-pause.exe`，再用本次的字节数/哈希运行 `python installer/build.py --app-size ... --app-sha256 ...`。需要 Python 3 + Pillow 和 Windows 自带的 .NET Framework 4.x C# 编译器。
+3. 提交并推送源码。`.github/workflows/release.yml` 的设计是：`main` 上 `Cargo.toml` 变化时测试、构建、生成安装程序，创建版本标签并发布 GitHub Release。若 `v<version>` 标签已存在则跳过。
+4. 确认公开的 Releases 中版本标签、标题及两个可执行文件都已上传。首次发布的提交由 GitHub API 写入，提交作者是中性占位名；后续可在 Git 配置自己的署名。
 
-1. 在 GitHub 新建空仓库 `leigod-pause-plus`（不要另外初始化 README、.gitignore 或 License，本地已有）。
-2. 配置 remote，然后推 `main`：
+## 本次发布的注意事项
 
-   ```powershell
-   git remote add origin https://github.com/<你的GitHub用户名>/leigod-pause-plus.git
-   git push -u origin main
-   ```
-
-   **先不要**手动推送 `v3.6.0` 标签。`.github/workflows/release.yml` 会在这次 push 触发：测试 → 构建主程序 → 构建安装包 → 创建并推送 `v3.6.0` 标签 → 创建 Release，附上 `leigod-pause.exe` 与 `雷神自动暂停安装程序_v3.6.0.exe`。workflow 看到标签已存在时会跳过，所以让它来打标签。
-3. 在仓库 `Settings → Actions → General` 确认 Workflow permissions 允许 **Read and write permissions**（workflow 需要 `contents: write` 才能建 Release）。
-4. 到 **Actions → Release** 查看运行结果。完成后在 **Releases** 确认有两个附件；下载后可用 `Get-FileHash -Algorithm SHA256` 核对。
-5. 在自己的雷神自动暂停「设置 → 更新提醒」填 `<你的GitHub用户名>/leigod-pause-plus`，保存，点「立即检查更新」。此后会在启动时及每 24 小时检查一次；它只提醒和提供「打开发布页」，不会自动下载或安装。
-
-## 发布后改版本
-
-改 `Cargo.toml` 的版本（例如 `3.6.1`）并提交、推送到 `main`，workflow 会按同样流程传播到安装器、标签和 Release。`installer/build.py` 里固定的旧 size/hash 是本地验证基准；workflow 会用当次编译出的真实 size/hash 通过 `--app-size`、`--app-sha256` 传给它。本地手动构建也可以这样做，见 README。
-
-## 如果 Actions 失败
-
-看 Actions 日志里的第一个报错。可以手动下载 Release 之前先用 README 的本地构建步骤：`cargo test --release`、`cargo build --release`、`python installer/build.py --app-size ... --app-sha256 ...`。
-
-## 初始提交的作者签名
-
-本地初始提交使用中性占位作者 `leigod-pause-plus <leigod-pause-plus@users.noreply.github.com>`，不是你的 GitHub 账号。想改成自己的署名再推的话：
-
-```powershell
-git config user.name "你的 GitHub 用户名"
-git config user.email "你的 GitHub noreply 邮箱"
-git commit --amend --reset-author --no-edit
-```
-
-不改也不影响代码与发布；只是 GitHub 提交记录不会关联到你的账号。
+- 本次用于写入仓库的 GitHub OAuth 授权只有 `repo` 范围，没有 `workflow` 范围；GitHub 拒绝上传 `.github/workflows/release.yml`。因此**公开仓库当前未包含该工作流**，v3.6.1 的 Release 是经 GitHub API 手动发布的。本地源码快照保留了该文件。
+- 要恢复 Actions 自动发布，可在 GitHub 网页手动添加工作流文件，或使用有 `workflow` 范围的授权推送它。到 `Settings → Actions → General` 确认允许工作流写仓库内容，然后在 Actions 查看结果。
+- 无 Actions 时也可以手动发布：在 GitHub Releases 页面以 `v<version>` 为标签创建草案，确认标题与说明，再上传 `leigod-pause.exe` 和 `雷神自动暂停安装程序_v<version>.exe`。安装器里的版本来源是 `PackageVersion` 与 `build.py` 的 `SETUP_NAME`，一定同步。
+- 发布前检查暂存区：不要提交 `config.ini`、`leigod_rs.log`、`watcher.log`、`installer/build`、`installer/dist`、测试目录、`target`、`.cargo` 或本机绝对路径。`.gitignore` 已排除常见项，但仍需自己确认。

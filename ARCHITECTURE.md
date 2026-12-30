@@ -91,7 +91,7 @@ Windows 通知"要关机了"（WM_QUERYENDSESSION）
 
 `updater.rs` 负责纯逻辑：把用户填写的 `owner/repo` 或 GitHub URL 规范化成 `owner/repo`，拼出 `https://api.github.com/repos/<owner>/<repo>/releases/latest`，只读取正式 Release 的 `tag_name` 与 `html_url`。版本按三段数字比较；草稿、Pre-release、坏标签和带查询串等不合规链接直接忽略。`check_latest_url` 是单元测试可替换地址的低层入口，`check_latest` 才走固定 GitHub API。**没有任何下载/替换/执行文件的代码路径**。
 
-`gui.rs::spawn_update_worker` 在独立线程中：启动时（若 `update_check=1` 且 `update_repo` 非空）检查，之后每 24 小时一次；保存设置与手动点击用 `UpdateWake` 通道唤醒它。`update_repo` 为空时不会发出 HTTP 请求，所以默认安装不联系 GitHub。结果存 `UpdateNotice`：Available 显示全页签提示条「打开发布页」并写日志、通过通知线程弹一次通知；还会显示检查中、已是最新或失败。token 不参与此流程。
+`gui.rs::spawn_update_worker` 在独立线程中：启动时（若 `update_check=1` 且 `update_repo` 非空）检查，之后每 24 小时一次；保存设置与手动点击用 `UpdateWake` 通道唤醒它。`update_repo` 为空时不会发出 HTTP 请求；默认使用公开仓库 `huang-jiu520/leigod-pause-plus`，清空即可停止联网检查。结果存 `UpdateNotice`：Available 显示全页签提示条「打开发布页」并写日志、通过通知线程弹一次通知；还会显示检查中、已是最新或失败。token 不参与此流程。
 
 ---
 
@@ -301,8 +301,8 @@ Windows 的 toast 通知要求发送方有一个已注册的 AppUserModelID，�
 | `password` / `md5` | 空 / `0` | 旧版密码字段，**当前登录链路不使用**，仅为兼容保留 |
 | `games` | `notepad` | 游戏规则：进程名（如 `GTA5`）或目录（如 `D:\Games\...\WARDOGS`），逗号分隔 |
 | `update` | 1 | 状态机节拍（秒）；进程扫描在此基础上分档（空闲 3s / 游戏 2s / 宽限 1s） |
-| `update_check` | 1 | 是否自动检查更新（只提醒）；没有填 `update_repo` 时即使为 1 也不会联网 |
-| `update_repo` | 空 | 更新仓库，`owner/repo` 或 GitHub URL；默认不猜用户名，留空不请求网络 |
+| `update_check` | 1 | 是否自动检查更新（只提醒）；清空 `update_repo` 后即使为 1 也不会联网 |
+| `update_repo` | `huang-jiu520/leigod-pause-plus` | 更新仓库，`owner/repo` 或 GitHub URL；默认项目的公开仓库，清空不请求网络 |
 | `looptime` | 30 | 旧版字段，已被 `grace` 取代 |
 | `grace` | 180 | 游戏全部退出后等待多久再暂停（10~600 秒） |
 | `http_port` | 18100 | 本地验证码接口端口 |

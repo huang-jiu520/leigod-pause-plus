@@ -19,7 +19,7 @@ namespace LeigodPauseSetup
         public const string WatcherFileName = "leigod-pause-watcher.vbs";
         public const string GuideFileName = "使用说明.html";
         public const string ConfigFileName = "config.ini";
-        public const string PackageVersion = "3.6.0";
+        public const string PackageVersion = "3.6.1";
 
         public static string TestRoot
         {
