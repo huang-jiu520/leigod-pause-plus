@@ -20,7 +20,7 @@
 
 ## 安装
 
-发布后，从本仓库的 **Releases** 下载 `雷神自动暂停安装程序_v3.6.1.exe`。安装默认装到 `%LOCALAPPDATA%\Programs\leigod-pause`，按当前用户安装，不需要管理员权限。
+发布后，从本仓库的 **Releases** 下载 `leigod-pause-plus-setup-v3.6.1.exe`（Windows 安装程序；本地文件名仍显示为 `雷神自动暂停安装程序_v3.6.1.exe`）。安装默认装到 `%LOCALAPPDATA%\Programs\leigod-pause`，按当前用户安装，不需要管理员权限。
 
 - 安装器目前**没有数字签名**。Windows SmartScreen 可能提示「已保护你的电脑」：先确认来源与 SHA256，再点「更多信息 → 仍要运行」。
 - 安装时可选择桌面快捷方式、随 Windows 启动的后台监听、安装后打开第一次引导。
